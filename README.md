@@ -164,7 +164,7 @@ spark = (
 
 This allowed the job to use `spark_catalog` rather than the cluster's configured default catalog and to run without the Iceberg Spark SQL extensions.
 
-### 2. BigQuery permission errors
+### 2. Dataproc & BigQuery permission errors
 
 **Issue:** The Dataproc job encountered BigQuery access errors, including a missing `bigquery.tables.get` permission.
 
@@ -172,6 +172,7 @@ This allowed the job to use `spark_catalog` rather than the cluster's configured
 
 - `roles/bigquery.jobUser` – allows the service account to create BigQuery jobs.
 - `roles/bigquery.dataEditor` – allows the service account to create, update, and write data to tables in the target dataset, subject to the scope where the role was granted.
+- `roles/dataproc.worker` –  It grants the permissions needed for worker and cluster nodes to communicate with the Dataproc control plane, report status, and execute tasks.
 
 These permissions allowed the Dataproc job to run the BigQuery write operations successfully. The permissions were granted to the cluster VM service account, not to an individual human user.
 
