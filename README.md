@@ -210,6 +210,23 @@ which potentially signifies a memory pressure.
 **Outcome:** A later run progressed through the analytical BigQuery writes, and the job output showed successful writes through the final `sql_result` table. We then stopped the job and cluster after checking the outputs.
 
 **Important learning:** Do not automatically treat every exit code 143 as a confirmed out-of-memory error. Check driver output, YARN container diagnostics, and cluster resource usage to establish the actual cause.
+## Script Template (`template.py`)
+
+If you want to build your own version of this pipeline, `template.py` is a reusable skeleton showing how a PySpark script for Dataproc can be structured. It contains no Netflix-specific logic. You fill in your own transformations.
+
+
+### Information you need before using it
+
+| Item | Example |
+|---|---|
+| Google Cloud project ID | `your-project-id` |
+| Region | `asia-south1` |
+| GCS bucket and input file path | `gs://your-bucket/your_file.csv` |
+| BigQuery dataset | `your_dataset` |
+| Temporary GCS bucket (for BigQuery indirect writes) | `your-bucket` |
+| Dataproc cluster name | `your-cluster-name` |
+| IAM roles on the cluster's VM service account | `bigquery.jobUser`, `bigquery.dataEditor`, `dataproc.worker` |
+
 
 ## Useful Script Options
 
